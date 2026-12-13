@@ -1,0 +1,202 @@
+[
+  {
+    "id": "delicia-chocolate",
+    "nombre": "Delicia bañada en chocolate",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Masa suave rellena con manjar y cobertura parcial de chocolate con chispas.",
+    "imagen": "assets/imgs/delicia-chocolate.webp",
+    "nuevo": true
+  },
+  {
+    "id": "empanada-milhoja-queso",
+    "nombre": "Empanada de milhoja de queso",
+    "categoria": "Pastelería",
+    "precio": 2200,
+    "unidad": "c/u",
+    "descripcion": "Masa de hoja crujiente horneada con relleno de queso derretido.",
+    "imagen": "assets/imgs/empanada-milhoja-queso.webp",
+    "nuevo": true
+  },
+  {
+    "id": "cafe-ventus-chico",
+    "nombre": "Café en vaso chico (4 sabores)",
+    "categoria": "Cafetería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "El sabor varia según la disponibilidad del día. Pregunte por nuestras opciones disponibles.",
+    "imagen": "assets/imgs/cafe-ventus.webp",
+    "nuevo": false
+  },
+  {
+    "id": "cafe-ventus-grande",
+    "nombre": "Café en vaso grande (4 sabores)",
+    "categoria": "Cafetería",
+    "precio": 1700,
+    "unidad": "c/u",
+    "descripcion": "El sabor varia según la disponibilidad del día. Pregunte por nuestras opciones disponibles.",
+    "imagen": "assets/imgs/cafe-ventus.webp",
+    "nuevo": false
+  },
+  {
+    "id": "hallullas",
+    "nombre": "Hallullas",
+    "categoria": "Panadería",
+    "precio": 200,
+    "unidad": "c/u",
+    "descripcion": "Pan tradicional para todos los días.",
+    "imagen": "assets/imgs/hallulla.webp",
+    "nuevo": false
+  },
+  {
+    "id": "marraquetas",
+    "nombre": "Marraquetas",
+    "categoria": "Panadería",
+    "precio": 200,
+    "unidad": "c/u",
+    "descripcion": "Marraqueta crujiente del día, elaborada en nuestro taller.",
+    "imagen": "assets/imgs/marraqueta.webp",
+    "nuevo": false
+  },
+  {
+    "id": "pan-amasado",
+    "nombre": "Pan amasado",
+    "categoria": "Panadería",
+    "precio": 200,
+    "unidad": "c/u",
+    "descripcion": "Receta casera tradicional de All Rico Pan.",
+    "imagen": "assets/imgs/amasado.webp",
+    "nuevo": false
+  },
+  {
+    "id": "dobladitas",
+    "nombre": "Dobladitas",
+    "categoria": "Panadería",
+    "precio": 250,
+    "unidad": "c/u",
+    "descripcion": "Disponibles únicamente los fines de semana.",
+    "imagen": "assets/imgs/dobladitas.webp",
+    "nuevo": false
+  },
+  {
+    "id": "pan-completo",
+    "nombre": "Pan de completo",
+    "categoria": "Panadería",
+    "precio": 1000,
+    "unidad": "por bolsa de 5 unidades",
+    "descripcion": "Pan suave especial para completos.",
+    "imagen": "assets/imgs/panes-completos.webp",
+    "nuevo": false
+  },
+  {
+    "id": "pan-pizza",
+    "nombre": "Pan de pizza",
+    "categoria": "Panadería",
+    "precio": 1000,
+    "unidad": "por bolsa de 4 unidades",
+    "descripcion": "Base esponjosa lista para preparar pizzas caseras.",
+    "imagen": "assets/imgs/panes-pizzas.webp",
+    "nuevo": false
+  },
+  {
+    "id": "chilenitos",
+    "nombre": "Chilenitos",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Alfajores tradicionales de hojarasca, cubiertos de coco rallado y rellenos con manjar.",
+    "imagen": "assets/imgs/chilenitos.webp",
+    "nuevo": false
+  },
+  {
+    "id": "mendocinos",
+    "nombre": "Mendocinos",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Galletas suaves rellenas con manjar y bañadas en chocolate.",
+    "imagen": "assets/imgs/mendocinos.webp",
+    "nuevo": false
+  },
+  {
+    "id": "donas",
+    "nombre": "Donas",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Variedad de donas glaseadas de crema pastelera o manjar.",
+    "imagen": "assets/imgs/donas.webp",
+    "nuevo": false
+  },
+  {
+    "id": "mini-donas",
+    "nombre": "Mini donas",
+    "categoria": "Pastelería",
+    "precio": 200,
+    "unidad": "c/u",
+    "descripcion": "Mini donas glaseadas de crema pastelera o manjar.",
+    "imagen": "assets/imgs/mini-donas.webp",
+    "nuevo": false
+  },
+  {
+    "id": "berlines",
+    "nombre": "Berlines",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Berlines esponjosos espolvoreados con azúcar flor.",
+    "imagen": "assets/imgs/berlines.webp",
+    "nuevo": false
+  },
+  {
+    "id": "colegiales",
+    "nombre": "Colegiales",
+    "categoria": "Pastelería",
+    "precio": 1000,
+    "unidad": "c/u",
+    "descripcion": "Budín de pan tradicional con especias y pasas.",
+    "imagen": "assets/imgs/colegiales.webp",
+    "nuevo": true
+  },
+  {
+    "id": "pie-limon",
+    "nombre": "Pie de limón",
+    "categoria": "Pastelería",
+    "precio": 1800,
+    "unidad": "c/u",
+    "descripcion": "Base crocante, crema de limón natural y merengue dorado.",
+    "imagen": "assets/imgs/pie-limon.webp",
+    "nuevo": false
+  },
+  {
+    "id": "tartaleta-frutos-rojos",
+    "nombre": "Tartaleta de frutos rojos",
+    "categoria": "Pastelería",
+    "precio": 2200,
+    "unidad": "c/u",
+    "descripcion": "Masa dulce rellena con crema pastelera y frutos rojos.",
+    "imagen": "assets/imgs/tartaleta-frutos-rojos.webp",
+    "nuevo": true
+  },
+  {
+    "id": "cheesecake-moka",
+    "nombre": "Cheesecake de moka",
+    "categoria": "Pastelería",
+    "precio": 2500,
+    "unidad": "trozo",
+    "descripcion": "Crema suave de queso con toque de café y base de galleta.",
+    "imagen": "assets/imgs/cc-moka.webp",
+    "nuevo": true
+  },
+  {
+    "id": "cheesecake-maracuya",
+    "nombre": "Cheesecake de maracuyá",
+    "categoria": "Pastelería",
+    "precio": 2500,
+    "unidad": "trozo",
+    "descripcion": "Cheesecake frío con cobertura ácida de maracuyá.",
+    "imagen": "assets/imgs/cc-maracuya.webp",
+    "nuevo": true
+  }
+]

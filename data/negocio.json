@@ -1,0 +1,17 @@
+{
+  "nombre": "All Rico Pan",
+  "direccion": "Av. Goycolea 1861, San Ramón, Santiago",
+  "mapsUrl": "https://maps.google.com/?q=Av.+Goycolea+1861,+San+Ramon,+Santiago",
+  "instagram": "https://www.instagram.com/all_rico_pan/",
+  "facebook": "https://www.facebook.com/profile.php?id=61573796452563",
+  "whatsapp": "",
+  "horarios": {
+    "1": { "abre": "10:00", "cierra": "21:00" },
+    "2": { "abre": "10:00", "cierra": "21:00" },
+    "3": { "abre": "10:00", "cierra": "21:00" },
+    "4": { "abre": "10:00", "cierra": "21:00" },
+    "5": { "abre": "10:00", "cierra": "21:00" },
+    "6": { "abre": "10:00", "cierra": "21:00" },
+    "0": { "abre": "10:00", "cierra": "21:00" }
+  }
+}

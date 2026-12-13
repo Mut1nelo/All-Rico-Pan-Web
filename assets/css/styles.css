@@ -1,0 +1,589 @@
+/* =========================================
+   1. VARIABLES DE COLOR Y TIPOGRAFÍA
+   ========================================= */
+:root {
+    --bg-crema: #faf6f0;
+    --bg-blanco: #ffffff;
+    --cafe-oscuro: #3b2314;
+    --dorado-pan: #c87d32;
+    --dorado-hover: #a86422;
+    --texto-principal: #2b211b;
+    --texto-suave: #66564c;
+    --borde-suave: #e6dcd2;
+    --verde-abierto: #1e7e34;
+    --rojo-cerrado: #b02a37;
+    --sombra: 0 4px 12px rgba(43, 33, 27, 0.08);
+}
+
+/* =========================================
+   2. ESTILOS GENERALES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-blanco);
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+.contenedor {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.seccion {
+    padding: 64px 0;
+}
+
+.seccion-crema {
+    background-color: var(--bg-crema);
+}
+
+.sec-titles {
+    font-family: "Story Script", cursive, sans-serif;
+    font-size: 46px;
+    color: var(--cafe-oscuro);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.sec-bajada {
+    text-align: center;
+    color: var(--texto-suave);
+    margin-bottom: 32px;
+}
+
+.card {
+    background-color: var(--bg-blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+}
+
+/* =========================================
+   3. BARRA DE NAVEGACIÓN (NAV)
+   ========================================= */
+nav {
+    background-color: var(--bg-blanco);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    border-bottom: 1px solid var(--borde-suave);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 1000;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--cafe-oscuro);
+    font-family: "Story Script", cursive, sans-serif;
+    font-size: 28px;
+}
+
+.nav-brand img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--cafe-oscuro);
+    cursor: pointer;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--texto-principal);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul li a:hover {
+    background-color: var(--bg-crema);
+    color: var(--dorado-pan);
+}
+
+/* =========================================
+   4. HERO Y CARRUSEL KEN BURNS
+   ========================================= */
+header {
+    position: relative;
+    margin-top: 73px; /* Altura exacta de la barra fija */
+    min-height: calc(100vh - 73px);
+    background-color: var(--cafe-oscuro); /* Fondo de respaldo si aún no cargas fotos */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-carrusel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: kenBurns 18s infinite ease-in-out;
+}
+
+/* Cada foto entra 6 segundos después de la anterior */
+.hero-slide:nth-child(1) { animation-delay: 0s; }
+.hero-slide:nth-child(2) { animation-delay: 6s; }
+.hero-slide:nth-child(3) { animation-delay: 12s; }
+
+@keyframes kenBurns {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    8% {
+        opacity: 1;
+    }
+    33% {
+        opacity: 1;
+    }
+    41% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28, 16, 9, 0.58);
+    z-index: 1;
+}
+
+.hero-contenido {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    max-width: 760px;
+}
+
+header h1 {
+    font-family: "Story Script", cursive, sans-serif;
+    font-size: 92px;
+    line-height: 1.05;
+    margin: 16px 0 10px;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-subtitulo {
+    font-size: 20px;
+    color: #f5ebe0;
+    margin-bottom: 28px;
+}
+
+/* Indicador Abierto / Cerrado */
+.badge-estado {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.badge-estado.abierto {
+    background-color: var(--verde-abierto);
+}
+
+.badge-estado.cerrado {
+    background-color: var(--rojo-cerrado);
+}
+
+/* Botones generales y del Hero */
+.hero-acciones {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primario {
+    background-color: var(--dorado-pan);
+    color: #fff;
+}
+
+.btn-primario:hover {
+    background-color: var(--dorado-hover);
+}
+
+.btn-secundario {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
+    color: #fff;
+}
+
+.btn-secundario:hover {
+    background-color: #fff;
+    color: var(--cafe-oscuro);
+}
+
+/* =========================================
+   5. CATÁLOGO Y FILTROS
+   ========================================= */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.btn-filtro {
+    background-color: var(--bg-crema);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+    background-color: var(--cafe-oscuro);
+    color: #fff;
+    border-color: var(--cafe-oscuro);
+}
+
+#gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    position: relative;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(43, 33, 27, 0.14);
+}
+
+.product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background-color: var(--bg-crema);
+}
+
+.product h3 {
+    font-size: 18px;
+    color: var(--cafe-oscuro);
+    margin-bottom: 6px;
+}
+
+.product .precio {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--dorado-pan);
+}
+
+.product .precio small {
+    font-size: 13px;
+    color: var(--texto-suave);
+    font-weight: 400;
+}
+
+.ver-detalle {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-suave);
+}
+
+.badge-nuevo {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    background-color: var(--dorado-pan);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   6. SOBRE NOSOTROS Y CONTACTO
+   ========================================= */
+.nosotros-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.us-card-text {
+    max-width: 560px;
+}
+
+.us-card-text h3 {
+    color: var(--cafe-oscuro);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.nosotros-img {
+    width: 240px;
+    border-radius: 12px;
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.contacto-info h3 {
+    color: var(--cafe-oscuro);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.lista-datos {
+    list-style: none;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contacto-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-whatsapp {
+    background-color: #25d366;
+    color: #fff;
+}
+
+.btn-instagram {
+    background-color: var(--cafe-oscuro);
+    color: #fff;
+}
+
+.mapa-contenedor iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+}
+
+footer {
+    background-color: var(--cafe-oscuro);
+    color: #f5ebe0;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 14px;
+}
+
+/* =========================================
+   7. MODAL DE PRODUCTO (<dialog>)
+   ========================================= */
+.modal-producto {
+    border: none;
+    border-radius: 14px;
+    padding: 0;
+    max-width: 440px;
+    width: 90%;
+    margin: auto;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.modal-producto::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-contenido {
+    position: relative;
+    padding: 24px;
+    text-align: center;
+}
+
+#modal-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: var(--bg-crema);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--cafe-oscuro);
+}
+
+#modal-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+#modal-categoria {
+    display: block;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+#modal-titulo {
+    font-size: 24px;
+    color: var(--cafe-oscuro);
+    margin-bottom: 6px;
+}
+
+#modal-precio {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dorado-pan);
+    margin-bottom: 12px;
+}
+
+#modal-descripcion {
+    color: var(--texto-principal);
+    font-size: 15px;
+}
+
+/* =========================================
+   8. RESPONSIVE (CELULARES Y TABLETS)
+   ========================================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 62px;
+    }
+
+    .hero-subtitulo {
+        font-size: 17px;
+    }
+
+    #nav-toggle {
+        display: block;
+    }
+
+    #nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 74px;
+        right: 16px;
+        background: var(--bg-blanco);
+        border: 1px solid var(--borde-suave);
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        min-width: 210px;
+    }
+
+    #nav-links.active {
+        display: flex;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 10px 14px;
+    }
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
