@@ -3,162 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="All Rico Pan - Panadería y pastelería familiar en San Ramón, Santiago">
-  <title>All Rico Pan | Panadería y Pastelería</title>
-  <!-- Fuentes -->
+  <meta name="description" content="All Rico Pan - Panadería y pastelería familiar en San Ramón, Santiago. Lanzamiento web el 26 de diciembre.">
+  <title>All Rico Pan | Lanzamiento 26 de Diciembre</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Story+Script&display=swap" rel="stylesheet">
-  <!-- CSS -->
   <link rel="stylesheet" href="assets/css/styles.css">
-  <!-- Favicon -->
   <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/favicon.ico">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-crema);
+    }
+    .construccion-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .construccion-card {
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+      padding: 40px 28px;
+    }
+    .construccion-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+    }
+    .construccion-card h1 {
+      font-family: "Story Script", cursive, sans-serif;
+      font-size: 56px;
+      color: var(--cafe-oscuro);
+      line-height: 1.05;
+      margin: 12px 0 8px;
+    }
+    .construccion-fecha {
+      display: inline-block;
+      background-color: var(--dorado-pan);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .construccion-texto {
+      color: var(--texto-suave);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .construccion-datos {
+      background-color: var(--bg-crema);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--texto-principal);
+    }
+    .construccion-datos p + p {
+      margin-top: 6px;
+    }
+    .construccion-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-facebook {
+      background-color: #1877f2;
+      color: #fff;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Barra de navegación -->
-  <nav>
-    <a href="#inicio" class="nav-brand">
-      <img src="assets/imgs/logo/logo-circular.webp" alt="Logo All Rico Pan" width="56" height="56">
-      <span>All Rico Pan</span>
-    </a>
+  <main class="construccion-wrapper">
+    <div class="card construccion-card">
+      <img src="assets/imgs/logo/logo-circular.webp" alt="Logo All Rico Pan" class="construccion-logo">
+      
+      <div>
+        <span id="estado-local" class="badge-estado">Cargando horario...</span>
+      </div>
 
-    <button id="nav-toggle" aria-label="Abrir menú" class="nav-toggle">
-      <span class="hamburger">&#9776;</span>
-    </button>
-
-    <ul id="nav-links" class="nav-links">
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#productos">Productos</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#contacto">Encargos y Ubicación</a></li>
-    </ul>
-  </nav>
-
-  <!-- Portada con Carrusel Ken Burns -->
-  <header id="inicio">
-    <div class="hero-carrusel" aria-hidden="true">
-      <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-1.webp');"></div>
-      <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-2.webp');"></div>
-      <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-3.webp');"></div>
-    </div>
-    <div class="hero-overlay"></div>
-
-    <div class="hero-contenido">
-      <span id="estado-local" class="badge-estado">Cargando horario...</span>
       <h1>All Rico Pan</h1>
-      <p class="hero-subtitulo">Panadería y pastelería familiar en San Ramón</p>
+      <span class="construccion-fecha">Estreno web · 26 de diciembre</span>
 
-      <div class="hero-acciones">
-        <a href="#productos" class="btn btn-primario">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7"/>
-          </svg>
-          Ver productos
+      <p class="construccion-texto">
+        Estamos preparando nuestro nuevo catálogo digital. Mientras tanto, seguimos atendiendo todos los días en nuestro local y recibiendo tus encargos por redes sociales.
+      </p>
+
+      <div class="construccion-datos">
+        <p><strong>Dirección:</strong> Av. Goycolea 1861, San Ramón, Santiago</p>
+        <p><strong>Horario:</strong> Lunes a Domingo de 10:00 a 21:00 hrs</p>
+      </div>
+
+      <div class="construccion-acciones">
+        <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="display: none;">
+          WhatsApp
         </a>
-        <a href="https://maps.google.com/?q=Av.+Goycolea+1861,+San+Ramon,+Santiago" data-link="maps" target="_blank" rel="noopener" class="btn btn-secundario">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
+        <a href="https://www.instagram.com/all_rico_pan/" data-link="instagram" target="_blank" rel="noopener" class="btn btn-instagram">
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61573796452563" data-link="facebook" target="_blank" rel="noopener" class="btn btn-facebook">
+          Facebook
+        </a>
+        <a href="https://maps.google.com/?q=Av.+Goycolea+1861,+San+Ramon,+Santiago" data-link="maps" target="_blank" rel="noopener" class="btn btn-primario">
           Cómo llegar
         </a>
       </div>
     </div>
-  </header>
-
-  <main>
-    <!-- Catálogo -->
-    <section id="productos" class="seccion">
-      <div class="contenedor">
-        <h2 class="sec-titles">Nuestros Productos</h2>
-        <p class="sec-bajada">Toca cualquier producto para ver su descripción y presentación.</p>
-        <div id="filtros-categorias" class="filtros"></div>
-        <div id="gallery"></div>
-      </div>
-    </section>
-
-    <!-- Sobre Nosotros -->
-    <section id="nosotros" class="seccion seccion-crema">
-      <div class="contenedor">
-        <h2 class="sec-titles">Sobre Nosotros</h2>
-        <div id="us-card" class="nosotros-grid">
-          <div class="card us-card-text">
-            <h3>Panadería de barrio, hecha en familia</h3>
-            <p>
-              Somos una panadería y pastelería familiar ubicada en <strong>Av. Goycolea 1861</strong>, 
-              a pasos del Metro San Ramón. Elaboramos pan recién horneado todos los días junto con 
-              pastelería tradicional, empanadas y café al paso para acompañar la mañana o la once de nuestros vecinos.
-            </p>
-          </div>
-          <img src="assets/imgs/logo/logo-principal.webp" alt="All Rico Pan San Ramón" class="nosotros-img" loading="lazy">
-        </div>
-      </div>
-    </section>
-
-    <!-- Encargos, Horarios y Ubicación -->
-    <section id="contacto" class="seccion">
-      <div class="contenedor">
-        <h2 class="sec-titles">Encargos y Ubicación</h2>
-        <div class="contacto-grid">
-          <div class="card contacto-info">
-            <h3>¿Necesitas hacer un encargo?</h3>
-            <p>
-              Recibimos pedidos anticipados para celebraciones, reuniones o compras por cantidad 
-              (pan amasado, empanadas de milhoja, tortas y bandejas de pastelería).
-            </p>
-
-            <ul class="lista-datos">
-              <li><strong>Dirección:</strong> Av. Goycolea 1861, San Ramón, Santiago</li>
-              <li><strong>Horario:</strong> Lunes a Domingo de 10:00 a 21:00 hrs</li>
-              <li><strong>Referencia:</strong> A pasos de estación Metro San Ramón (Línea 4A)</li>
-            </ul>
-
-            <div class="contacto-botones">
-              <a id="btn-whatsapp" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
-                Consultar por WhatsApp
-              </a>
-              <a href="https://www.instagram.com/all_rico_pan/" data-link="instagram" target="_blank" rel="noopener" class="btn btn-instagram">
-                Síguenos en Instagram
-              </a>
-              <a href="https://www.facebook.com/profile.php?id=61573796452563" data-link="facebook" target="_blank" rel="noopener" class="btn btn-facebook">
-                Síguenos en Facebook
-              </a>
-            </div>
-          </div>
-
-          <div class="mapa-contenedor">
-            <iframe
-              title="Ubicación de All Rico Pan en Google Maps"
-              src="https://www.google.com/maps?q=Av.+Goycolea+1861,+San+Ramon,+Santiago&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <p>&copy; 2026 <strong>All Rico Pan</strong> · Av. Goycolea 1861, San Ramón, Santiago.</p>
   </footer>
 
-  <!-- Modal de vista ampliada -->
-  <dialog id="producto-modal" class="modal-producto">
-    <div class="modal-contenido">
-      <button id="modal-cerrar" type="button" aria-label="Cerrar">&times;</button>
-      <span id="modal-nuevo" class="badge-nuevo">Nuevo</span>
-      <img id="modal-img" src="" alt="">
-      <small id="modal-categoria"></small>
-      <h3 id="modal-titulo"></h3>
-      <p id="modal-precio"></p>
-      <p id="modal-descripcion"></p>
-    </div>
-  </dialog>
-
-  <!-- Scripts -->
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/catalog.js"></script>
 </body>
 </html>
