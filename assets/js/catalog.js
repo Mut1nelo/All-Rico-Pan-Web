@@ -1,8 +1,12 @@
 let todosLosProductos = [];
+const LIMITE_INICIAL = 8;
+let mostrandoTodos = false;
+let listaActual = [];
 
 window.addEventListener('DOMContentLoaded', () => {
     cargarCatalogo();
     configurarModal();
+    configurarBotonVerMas();
 });
 
 async function cargarCatalogo() {
@@ -13,9 +17,10 @@ async function cargarCatalogo() {
         const respuesta = await fetch('data/productos.json');
         if (!respuesta.ok) throw new Error('No se pudo cargar productos.json');
         todosLosProductos = await respuesta.json();
+        listaActual = todosLosProductos;
 
         renderizarFiltros(todosLosProductos);
-        renderizarProductos(todosLosProductos);
+        renderizarProductos(listaActual);
     } catch (error) {
         console.error('Error al cargar el catálogo:', error);
         galeria.innerHTML = '<p>No pudimos cargar los productos en este momento.</p>';
@@ -51,8 +56,24 @@ function renderizarFiltros(productos) {
                 ? todosLosProductos
                 : todosLosProductos.filter(p => p.categoria === catSeleccionada);
 
-            renderizarProductos(filtrados);
+            mostrandoTodos = false;
+            listaActual = filtrados;
+            renderizarProductos(listaActual);
         });
+    });
+}
+
+function configurarBotonVerMas() {
+    const btnVerMas = document.getElementById('btn-ver-mas');
+    if (!btnVerMas) return;
+
+    btnVerMas.addEventListener('click', () => {
+        mostrandoTodos = !mostrandoTodos;
+        renderizarProductos(listaActual);
+
+        if (!mostrandoTodos) {
+            document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' });
+        }
     });
 }
 
@@ -60,7 +81,9 @@ function renderizarProductos(lista) {
     const galeria = document.getElementById('gallery');
     if (!galeria) return;
 
-    galeria.innerHTML = lista.map(prod => `
+    const aMostrar = mostrandoTodos ? lista : lista.slice(0, LIMITE_INICIAL);
+
+    galeria.innerHTML = aMostrar.map(prod => `
         <article class="product card" data-id="${prod.id}" tabindex="0" role="button" aria-label="Ver detalle de ${prod.nombre}">
             ${prod.nuevo ? '<span class="badge-nuevo">Nuevo</span>' : ''}
             <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
@@ -85,6 +108,19 @@ function renderizarProductos(lista) {
             }
         });
     });
+
+    // Mostrar u ocultar el botón "Ver más / Ver menos"
+    const btnVerMas = document.getElementById('btn-ver-mas');
+    if (btnVerMas) {
+        if (lista.length > LIMITE_INICIAL) {
+            btnVerMas.hidden = false;
+            btnVerMas.textContent = mostrandoTodos
+                ? 'Ver menos'
+                : `Ver más productos (${lista.length - LIMITE_INICIAL} más)`;
+        } else {
+            btnVerMas.hidden = true;
+        }
+    }
 }
 
 function abrirModalProducto(producto) {

@@ -387,6 +387,20 @@ header h1 {
     text-transform: uppercase;
 }
 
+.catalogo-acciones {
+    text-align: center;
+    margin-top: 32px;
+}
+
+#btn-ver-mas {
+    padding: 12px 28px;
+    font-size: 16px;
+}
+
+#btn-ver-mas[hidden] {
+    display: none;
+}
+
 /* =========================================
    6. SOBRE NOSOTROS Y CONTACTO
    ========================================= */
@@ -459,12 +473,41 @@ header h1 {
     border-radius: 12px;
 }
 
-footer {
+footer.site-footer {
     background-color: var(--cafe-oscuro);
     color: #f5ebe0;
     text-align: center;
-    padding: 24px 16px;
+    padding: 32px 16px;
     font-size: 14px;
+    border-top: 3px solid var(--dorado-pan);
+}
+
+.footer-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.footer-creditos {
+    font-size: 13px;
+    color: #d8c8b8;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    width: 100%;
+    max-width: 480px;
+}
+
+.footer-creditos a {
+    color: var(--dorado-pan);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-creditos a:hover {
+    color: #fff;
+    text-decoration: underline;
 }
 
 /* =========================================
