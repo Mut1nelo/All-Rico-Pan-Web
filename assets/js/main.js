@@ -34,7 +34,6 @@ window.addEventListener('DOMContentLoaded', () => {
                 behavior: 'smooth'
             });
 
-            // Accesibilidad y cierre del menú móvil
             navLinks?.classList.remove('active');
         });
     });
@@ -61,8 +60,8 @@ function actualizarEstadoHorario(horarios) {
     if (!badge || !horarios) return;
 
     const ahora = new Date();
-    const diaSemana = String(ahora.getDay()); // "0" = Domingo ... "6" = Sábado
-    const horarioHoy = horarios[diaSemana];
+    const diaHoy = ahora.getDay();
+    const horarioHoy = horarios[String(diaHoy)];
 
     if (!horarioHoy || !horarioHoy.abre || !horarioHoy.cierra) {
         badge.textContent = 'Cerrado hoy';
@@ -77,19 +76,22 @@ function actualizarEstadoHorario(horarios) {
     const minutosApertura = horaAbre * 60 + minAbre;
     const minutosCierre = horaCierra * 60 + minCierra;
 
-    const estaAbierto = minutosActuales >= minutosApertura && minutosActuales < minutosCierre;
-
-    if (estaAbierto) {
+    if (minutosActuales >= minutosApertura && minutosActuales < minutosCierre) {
         badge.textContent = `Abierto ahora · Cierra a las ${horarioHoy.cierra}`;
         badge.className = 'badge-estado abierto';
+    } else if (minutosActuales < minutosApertura) {
+        badge.textContent = `Cerrado · Abre hoy a las ${horarioHoy.abre}`;
+        badge.className = 'badge-estado cerrado';
     } else {
-        badge.textContent = `Cerrado · Abre a las ${horarioHoy.abre}`;
+        const diaManana = String((diaHoy + 1) % 7);
+        const horarioManana = horarios[diaManana];
+        const textoApertura = horarioManana?.abre ? `mañana a las ${horarioManana.abre}` : 'pronto';
+        badge.textContent = `Cerrado · Abre ${textoApertura}`;
         badge.className = 'badge-estado cerrado';
     }
 }
 
 function configurarEnlacesContacto(negocio) {
-    // Enlaces a Google Maps e Instagram si existen en el HTML
     document.querySelectorAll('[data-link="maps"]').forEach(el => {
         if (negocio.mapsUrl) el.href = negocio.mapsUrl;
     });
@@ -98,7 +100,10 @@ function configurarEnlacesContacto(negocio) {
         if (negocio.instagram) el.href = negocio.instagram;
     });
 
-    // Botón de WhatsApp: se oculta automáticamente mientras el número esté vacío en negocio.json
+    document.querySelectorAll('[data-link="facebook"]').forEach(el => {
+        if (negocio.facebook) el.href = negocio.facebook;
+    });
+
     const btnWhatsapp = document.getElementById('btn-whatsapp');
     if (btnWhatsapp) {
         if (negocio.whatsapp && negocio.whatsapp.trim() !== '') {

@@ -5,9 +5,10 @@
     "categoria": "Panadería",
     "precio": 200,
     "unidad": "c/u",
-    "descripcion": "Pan tradicional para todos los días.",
+    "descripcion": "Doraditas por fuera, tiernas por dentro y recién salidas del horno. El clásico infaltable para el desayuno o la once.",
     "imagen": "assets/imgs/products/hallullas.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "marraquetas",
@@ -15,19 +16,21 @@
     "categoria": "Panadería",
     "precio": 200,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Corteza dorada y crujiente que suena al partirla, con una miga aireada y calentita lista para acompañar con lo que más te guste.",
     "imagen": "assets/imgs/products/marraquetas.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "amasados",
-    "nombre": "Amasados",
+    "nombre": "Pan Amasado",
     "categoria": "Panadería",
     "precio": 200,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Receta casera de miga esponjosa, aroma a horno recién encendido y un dorado irresistible que pide mantequilla derretida.",
     "imagen": "assets/imgs/products/amasados.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "dobladitas",
@@ -35,49 +38,65 @@
     "categoria": "Panadería",
     "precio": 250,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Capas suaves y hojaldradas con ese toque justo de manteca y un dorado perfecto al horno.",
     "imagen": "assets/imgs/products/dobladitas.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "panes-de-completo",
     "nombre": "Panes de completo",
     "categoria": "Panadería",
     "precio": 1000,
-    "unidad": "por bolsa de 5",
-    "descripcion": "",
+    "unidad": "bolsa de 5",
+    "descripcion": "Blanditos, esponjosos y resistentes para que no se rompan con el tomate, la palta y la mayo. Bolsa de 5 unidades.",
     "imagen": "assets/imgs/products/panes-de-completo.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "panes-de-pizza",
     "nombre": "Panes de pizza",
     "categoria": "Panadería",
     "precio": 1000,
-    "unidad": "por bolsa de 4",
-    "descripcion": "",
+    "unidad": "bolsa de 4",
+    "descripcion": "Bases tiernas con bordes ligeramente dorados, listas para cubrir con salsa, queso fundido y tus ingredientes favoritos. Bolsa de 4 unidades.",
     "imagen": "assets/imgs/products/panes-de-pizza.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "pan-integral",
     "nombre": "Pan integral",
     "categoria": "Panadería",
     "precio": 1000,
-    "unidad": "por bolsa de 4",
-    "descripcion": "",
+    "unidad": "bolsa de 4",
+    "descripcion": "Miga húmeda, suave y llena de sabor natural a grano entero, ideal para una comida liviana y nutritiva. Bolsa de 4 unidades.",
     "imagen": "assets/imgs/products/pan-integral.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
-    "id": "collizas",
-    "nombre": "Collizas",
+    "id": "colizas",
+    "nombre": "Colizas",
     "categoria": "Panadería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
-    "imagen": "assets/imgs/products/collizas.webp",
-    "nuevo": false
+    "descripcion": "De miga muy suave, esponjosa y ligeramente dulce; perfectas para tostar o preparar sándwiches generosos.",
+    "imagen": "assets/imgs/products/colizas.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "pan-de-huevo",
+    "nombre": "Pan de huevo",
+    "categoria": "Panadería",
+    "precio": 500,
+    "unidad": "bolsa de 5",
+    "descripcion": "Panecillos tiernos con un suave toque dulce y corteza brillante, ideales para acompañar un café o té calentito. Bolsa de 5 unidades.",
+    "imagen": "assets/imgs/products/pan-de-huevo.webp",
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "delicias",
@@ -85,9 +104,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Galletas artesanales que se deshacen en la boca, unidas con mermelada frutal y coronadas con una lluvia de azúcar flor.",
     "imagen": "assets/imgs/products/delicias.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "mendocinos",
@@ -95,9 +115,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Masitas suaves con un generoso corazón de manjar cremoso y una cobertura crocante de chocolate.",
     "imagen": "assets/imgs/products/mendocinos.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "berlines",
@@ -105,19 +126,21 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Masa esponjosa espolvoreada con azúcar flor, rebosante de crema pastelera suave o manjar casero. Disponibles fritos o al horno.",
     "imagen": "assets/imgs/products/berlines.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
-    "id": "Conejitos",
+    "id": "conejitos",
     "nombre": "Conejitos",
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Bizcocho tierno relleno con una suave combinación de crema y manjar que conquista desde el primer bocado.",
     "imagen": "assets/imgs/products/conejitos.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "niditos",
@@ -125,9 +148,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Masita dulce y delicada con un centro tentador de mermelada o manjar cremoso.",
     "imagen": "assets/imgs/products/niditos.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "chilenitos",
@@ -135,19 +159,21 @@
     "categoria": "Pastelería",
     "precio": 1200,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Finas y crocantes capas de masa tradicional unidas con abundante manjar dulce.",
     "imagen": "assets/imgs/products/chilenitos.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": false
   },
   {
     "id": "calzones-rotos",
-    "nombre": "Calzones Rotos",
+    "nombre": "Calzones rotos",
     "categoria": "Pastelería",
     "precio": 300,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Dorados, tiernos por dentro y cubiertos con abundante azúcar flor; el antojo dulce perfecto para cualquier hora del día.",
     "imagen": "assets/imgs/products/calzones-rotos.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
   },
   {
     "id": "palmeritas",
@@ -155,8 +181,98 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "",
+    "descripcion": "Crujientes láminas de hojaldre horneadas hasta lograr un caramelo dorado y dulce en cada borde.",
     "imagen": "assets/imgs/products/palmeritas.webp",
-    "nuevo": false
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "pie-de-limon",
+    "nombre": "Pie de limón",
+    "categoria": "Pastelería",
+    "precio": 2000,
+    "unidad": "c/u",
+    "descripcion": "Base crocante de masa dulce, relleno cítrico cremoso con el equilibrio justo entre ácido y dulce, coronado con merengue suavemente dorado.",
+    "imagen": "assets/imgs/products/pie-de-limon.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "trufas",
+    "nombre": "Trufas",
+    "categoria": "Pastelería",
+    "precio": 400,
+    "unidad": "c/u",
+    "descripcion": "Bocados intensos y cremosos de chocolate con un toque dulce que se funden suavemente en el paladar.",
+    "imagen": "assets/imgs/products/trufas.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "profiteroles",
+    "nombre": "Profiteroles",
+    "categoria": "Pastelería",
+    "precio": 400,
+    "unidad": "c/u",
+    "descripcion": "Delicada masa choux aireada, rellena de crema suave y bañada con una capa brillante de chocolate.",
+    "imagen": "assets/imgs/products/profiteroles.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "tortas",
+    "nombre": "Trozos de torta",
+    "categoria": "Pastelería",
+    "precio": 2200,
+    "unidad": "c/u",
+    "descripcion": "Porciones generosas de bizcocho húmedo con rellenos cremosos en variedades frescas del día.",
+    "imagen": "assets/imgs/products/tortas.webp",
+    "nuevo": false,
+    "mostrar": false
+  },
+  {
+    "id": "cheesecake",
+    "nombre": "Cheesecake",
+    "categoria": "Pastelería",
+    "precio": 2500,
+    "unidad": "c/u",
+    "descripcion": "Textura aterciopelada sobre base crocante de galleta, coronado con una cobertura frutal fresca y brillante.",
+    "imagen": "assets/imgs/products/cheesecake.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "empanadas-milhoja",
+    "nombre": "Empanadas de milhoja",
+    "categoria": "Pastelería",
+    "precio": 1500,
+    "unidad": "c/u",
+    "descripcion": "Masa de hojaldre crujiente y dorada en capas, rellena con dulce manjar cremoso.",
+    "imagen": "assets/imgs/products/empanadas-milhoja.webp",
+    "nuevo": false,
+    "agotado": true,
+    "mostrar": false
+  },
+  {
+    "id": "cafe-chico",
+    "nombre": "Café al paso (Chico)",
+    "categoria": "Cafetería",
+    "precio": 1000,
+    "unidad": "vaso chico",
+    "descripcion": "Aromático y calentito para llevar y acompañar tu pan o pastel favorito. Consulta en el mesón por los sabores disponibles del día.",
+    "imagen": "assets/imgs/products/cafe-chico.webp",
+    "nuevo": false,
+    "mostrar": true
+  },
+  {
+    "id": "cafe-grande",
+    "nombre": "Café al paso (Grande)",
+    "categoria": "Cafetería",
+    "precio": 1700,
+    "unidad": "vaso grande",
+    "descripcion": "Formato grande, humeante y lleno de aroma para disfrutar con calma. Consulta en el mesón por las variedades disponibles del día.",
+    "imagen": "assets/imgs/products/cafe-grande.webp",
+    "nuevo": false,
+    "mostrar": true
   }
 ]

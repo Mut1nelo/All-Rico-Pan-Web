@@ -5,8 +5,8 @@
     --bg-crema: #faf6f0;
     --bg-blanco: #ffffff;
     --cafe-oscuro: #3b2314;
-    --dorado-pan: #c87d32;
-    --dorado-hover: #a86422;
+    --dorado-pan: #b06820;
+    --dorado-hover: #945416;
     --texto-principal: #2b211b;
     --texto-suave: #66564c;
     --borde-suave: #e6dcd2;
@@ -33,6 +33,11 @@ body {
     background-color: var(--bg-blanco);
     color: var(--texto-principal);
     line-height: 1.6;
+}
+
+header,
+section[id] {
+    scroll-margin-top: 85px;
 }
 
 .contenedor {
@@ -141,9 +146,10 @@ nav ul li a:hover {
    ========================================= */
 header {
     position: relative;
-    margin-top: 73px; /* Altura exacta de la barra fija */
+    margin-top: 73px;
     min-height: calc(100vh - 73px);
-    background-color: var(--cafe-oscuro); /* Fondo de respaldo si aún no cargas fotos */
+    min-height: calc(100svh - 73px);
+    background-color: var(--cafe-oscuro);
     color: #fff;
     display: flex;
     align-items: center;
@@ -167,7 +173,6 @@ header {
     animation: kenBurns 18s infinite ease-in-out;
 }
 
-/* Cada foto entra 6 segundos después de la anterior */
 .hero-slide:nth-child(1) { animation-delay: 0s; }
 .hero-slide:nth-child(2) { animation-delay: 6s; }
 .hero-slide:nth-child(3) { animation-delay: 12s; }
@@ -190,6 +195,15 @@ header {
     100% {
         opacity: 0;
         transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        animation: none;
+    }
+    .hero-slide:nth-child(1) {
+        opacity: 1;
     }
 }
 
@@ -323,6 +337,13 @@ header h1 {
     gap: 20px;
 }
 
+.catalogo-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 24px 0;
+}
+
 .product {
     position: relative;
     padding: 14px;
@@ -374,17 +395,31 @@ header h1 {
     color: var(--texto-suave);
 }
 
-.badge-nuevo {
+.badge-nuevo,
+.badge-agotado {
     position: absolute;
     top: 22px;
     right: 22px;
-    background-color: var(--dorado-pan);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;
     border-radius: 999px;
     text-transform: uppercase;
+    z-index: 2;
+}
+
+.badge-nuevo {
+    background-color: var(--dorado-pan);
+}
+
+.badge-agotado {
+    background-color: var(--rojo-cerrado);
+}
+
+.product.agotado img {
+    opacity: 0.65;
+    filter: grayscale(35%);
 }
 
 .catalogo-acciones {
@@ -399,6 +434,13 @@ header h1 {
 
 #btn-ver-mas[hidden] {
     display: none;
+}
+
+.catalogo-nota {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 15px;
+    color: var(--texto-suave);
 }
 
 /* =========================================
@@ -456,12 +498,17 @@ header h1 {
 }
 
 .btn-whatsapp {
-    background-color: #25d366;
+    background-color: #1f9d50;
     color: #fff;
 }
 
 .btn-instagram {
     background-color: var(--cafe-oscuro);
+    color: #fff;
+}
+
+.btn-facebook {
+    background-color: #1877f2;
     color: #fff;
 }
 
@@ -499,7 +546,7 @@ footer.site-footer {
 }
 
 .footer-creditos a {
-    color: var(--dorado-pan);
+    color: #e8a156;
     font-weight: 700;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -545,6 +592,13 @@ footer.site-footer {
     font-size: 22px;
     cursor: pointer;
     color: var(--cafe-oscuro);
+    z-index: 3;
+}
+
+#modal-nuevo {
+    right: auto;
+    left: 24px;
+    top: 24px;
 }
 
 #modal-img {

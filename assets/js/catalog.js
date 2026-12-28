@@ -16,14 +16,15 @@ async function cargarCatalogo() {
     try {
         const respuesta = await fetch('data/productos.json');
         if (!respuesta.ok) throw new Error('No se pudo cargar productos.json');
-        todosLosProductos = await respuesta.json();
+        const datos = await respuesta.json();
+        todosLosProductos = datos.filter(producto => producto.mostrar !== false);
         listaActual = todosLosProductos;
 
         renderizarFiltros(todosLosProductos);
         renderizarProductos(listaActual);
     } catch (error) {
         console.error('Error al cargar el catálogo:', error);
-        galeria.innerHTML = '<p>No pudimos cargar los productos en este momento.</p>';
+        galeria.innerHTML = '<p class="catalogo-vacio">No pudimos cargar los productos en este momento.</p>';
     }
 }
 
@@ -81,11 +82,18 @@ function renderizarProductos(lista) {
     const galeria = document.getElementById('gallery');
     if (!galeria) return;
 
+    const btnVerMas = document.getElementById('btn-ver-mas');
     const aMostrar = mostrandoTodos ? lista : lista.slice(0, LIMITE_INICIAL);
 
+    if (aMostrar.length === 0) {
+        galeria.innerHTML = '<p class="catalogo-vacio">No hay productos disponibles en esta categoría por el momento.</p>';
+        if (btnVerMas) btnVerMas.hidden = true;
+        return;
+    }
+
     galeria.innerHTML = aMostrar.map(prod => `
-        <article class="product card" data-id="${prod.id}" tabindex="0" role="button" aria-label="Ver detalle de ${prod.nombre}">
-            ${prod.nuevo ? '<span class="badge-nuevo">Nuevo</span>' : ''}
+        <article class="product card ${prod.agotado ? 'agotado' : ''}" data-id="${prod.id}" tabindex="0" role="button" aria-label="Ver detalle de ${prod.nombre}">
+            ${prod.agotado ? '<span class="badge-agotado">No disponible</span>' : (prod.nuevo ? '<span class="badge-nuevo">Nuevo</span>' : '')}
             <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
             <h3>${prod.nombre}</h3>
             <p class="precio">${formatearPrecio(prod.precio)} <small>${prod.unidad || ''}</small></p>
@@ -93,7 +101,6 @@ function renderizarProductos(lista) {
         </article>
     `).join('');
 
-    // Abrir modal al hacer clic o presionar Enter sobre una tarjeta
     galeria.querySelectorAll('.product').forEach(tarjeta => {
         const abrir = () => {
             const producto = todosLosProductos.find(p => p.id === tarjeta.dataset.id);
@@ -109,8 +116,6 @@ function renderizarProductos(lista) {
         });
     });
 
-    // Mostrar u ocultar el botón "Ver más / Ver menos"
-    const btnVerMas = document.getElementById('btn-ver-mas');
     if (btnVerMas) {
         if (lista.length > LIMITE_INICIAL) {
             btnVerMas.hidden = false;
@@ -134,9 +139,19 @@ function abrirModalProducto(producto) {
     document.getElementById('modal-precio').textContent = `${formatearPrecio(producto.precio)} ${producto.unidad || ''}`;
     document.getElementById('modal-descripcion').textContent = producto.descripcion;
 
-    const badgeNuevo = document.getElementById('modal-nuevo');
-    if (badgeNuevo) {
-        badgeNuevo.style.display = producto.nuevo ? 'inline-block' : 'none';
+    const badgeModal = document.getElementById('modal-nuevo');
+    if (badgeModal) {
+        if (producto.agotado) {
+            badgeModal.textContent = 'No disponible';
+            badgeModal.className = 'badge-agotado';
+            badgeModal.style.display = 'inline-block';
+        } else if (producto.nuevo) {
+            badgeModal.textContent = 'Nuevo';
+            badgeModal.className = 'badge-nuevo';
+            badgeModal.style.display = 'inline-block';
+        } else {
+            badgeModal.style.display = 'none';
+        }
     }
 
     modal.showModal();
@@ -149,7 +164,6 @@ function configurarModal() {
 
     btnCerrar?.addEventListener('click', () => modal.close());
 
-    // Cerrar al tocar fuera del cuadro (en el fondo oscuro)
     modal.addEventListener('click', (e) => {
         const rect = modal.getBoundingClientRect();
         const clicFuera = (
@@ -161,15 +175,3 @@ function configurarModal() {
         if (clicFuera) modal.close();
     });
 }
-
-// Plantilla de productos JSON (lo pongo aquí porque no me permite hacer comentarios en JSON):
-//    {
-//    "id": "id_producto",
-//    "nombre": "nombre del producto",
-//    "categoria": "categoría del producto",
-//    "precio": 0,
-//    "unidad": "c/u, kg, etc.",
-//    "descripcion": "Pan tradicional para todos los días...",
-//    "imagen": "assets/imgs/img-proto.webp", // imagen default
-//    "nuevo": false
-//  }
