@@ -104,10 +104,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "Galletas artesanales que se deshacen en la boca, unidas con mermelada frutal y coronadas con una lluvia de azúcar flor.",
+    "descripcion": "Suaves galletas artesanales de masa dulce unidas con mermelada frutal de frambuesa al centro y generosamente cubiertas con azúcar flor.",
     "imagen": "assets/imgs/products/delicias.webp",
     "nuevo": false,
-    "mostrar": false
+    "mostrar": true
   },
   {
     "id": "mendocinos",
@@ -115,10 +115,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "Masitas suaves con un generoso corazón de manjar cremoso y una cobertura crocante de chocolate.",
+    "descripcion": "Dos suaves galletas artesanales rellenas con abundante manjar cremoso y decoradas en la superficie con delicados hilos de chocolate.",
     "imagen": "assets/imgs/products/mendocinos.webp",
     "nuevo": false,
-    "mostrar": false
+    "mostrar": true
   },
   {
     "id": "berlines",
@@ -148,10 +148,10 @@
     "categoria": "Pastelería",
     "precio": 1000,
     "unidad": "c/u",
-    "descripcion": "Masita dulce y delicada con un centro tentador de mermelada o manjar cremoso.",
+    "descripcion": "Base tierna de masa dulce con bordes de coco rallado, coronada con un generoso rosetón de crema pastelera y una guinda confitada al centro.",
     "imagen": "assets/imgs/products/niditos.webp",
     "nuevo": false,
-    "mostrar": false
+    "mostrar": true
   },
   {
     "id": "chilenitos",
@@ -159,10 +159,10 @@
     "categoria": "Pastelería",
     "precio": 1200,
     "unidad": "c/u",
-    "descripcion": "Finas y crocantes capas de masa tradicional unidas con abundante manjar dulce.",
+    "descripcion": "Tapas de masa tradicional horneada y crocante, unidas con abundante manjar cremoso y terminadas con coco rallado en todo el borde.",
     "imagen": "assets/imgs/products/chilenitos.webp",
     "nuevo": false,
-    "mostrar": false
+    "mostrar": true
   },
   {
     "id": "calzones-rotos",
