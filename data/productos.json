@@ -223,7 +223,7 @@
     "id": "tortas",
     "nombre": "Trozos de torta",
     "categoria": "Pastelería",
-    "precio": 2200,
+    "precio": 2500,
     "unidad": "c/u",
     "descripcion": "Porciones individuales de nuestras tortas de elaboración artesanal, con distintas recetas y sabores frescos que van variando según el día.",
     "imagen": "assets/imgs/products/tortas.webp",
