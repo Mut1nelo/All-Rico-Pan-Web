@@ -13,5 +13,16 @@
     "5": { "abre": "10:00", "cierra": "21:00" },
     "6": { "abre": "10:00", "cierra": "21:00" },
     "0": { "abre": "10:00", "cierra": "21:00" }
+  },
+  "feriados": {
+    "2026-12-31": {
+      "abre": "10:00",
+      "cierra": "19:00",
+      "mensajeAbierto": "Abierto en horario especial · Cerramos más temprano"
+    },
+    "2027-01-01": {
+      "cerrado": true,
+      "mensajeCerrado": "Cerrado hoy por feriado de Año Nuevo · Volvemos mañana a las 10:00"
+    }
   }
 }

@@ -684,3 +684,144 @@ footer.site-footer {
         gap: 12px;
     }
 }
+
+/* =========================================
+   9. POPUP DE AVISO FESTIVO (AÑO NUEVO)
+   ========================================= */
+.modal-aviso {
+    border: 2px solid var(--dorado-pan);
+    border-radius: 16px;
+    padding: 0;
+    max-width: 500px;
+    width: 92%;
+    margin: auto;
+    background-color: var(--bg-crema);
+    color: var(--texto-principal);
+    box-shadow: 0 16px 40px rgba(28, 16, 9, 0.45);
+}
+
+.modal-aviso::backdrop {
+    background: rgba(28, 16, 9, 0.72);
+    backdrop-filter: blur(2px);
+}
+
+.aviso-contenido {
+    position: relative;
+    padding: 28px 24px 24px;
+    text-align: center;
+}
+
+#aviso-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: var(--bg-blanco);
+    border: 1px solid var(--borde-suave);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--cafe-oscuro);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#aviso-cerrar:hover {
+    background-color: var(--cafe-oscuro);
+    color: #fff;
+}
+
+.aviso-logo {
+    display: block;
+    width: 88px;
+    height: auto;
+    margin: 0 auto 12px;
+    border: none;
+    border-radius: 0;
+}
+
+.aviso-etiqueta {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dorado-pan);
+    margin-bottom: 6px;
+}
+
+.aviso-contenido h2 {
+    font-family: "Story Script", cursive, sans-serif;
+    font-size: 40px;
+    line-height: 1.1;
+    color: var(--cafe-oscuro);
+    margin-bottom: 12px;
+}
+
+.aviso-mensaje {
+    font-size: 15px;
+    color: var(--texto-principal);
+    margin-bottom: 18px;
+}
+
+.aviso-horarios {
+    background-color: var(--bg-blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.aviso-horarios h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cafe-oscuro);
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.aviso-horarios ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.aviso-horarios li {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: var(--bg-crema);
+}
+
+.aviso-horarios li.destacado-cerrado {
+    background-color: #fdf0f1;
+    border-left: 3px solid var(--rojo-cerrado);
+}
+
+.aviso-horarios li.destacado-cerrado strong {
+    color: var(--rojo-cerrado);
+}
+
+.aviso-btn {
+    width: 100%;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .aviso-contenido {
+        padding: 24px 16px 20px;
+    }
+
+    .aviso-contenido h2 {
+        font-size: 34px;
+    }
+}
