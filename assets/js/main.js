@@ -19,7 +19,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const href = this.getAttribute('href');
-            if (!href || href === '#' || href === '#!') return;
+            if (!href || !href.startsWith('#') || href === '#' || href === '#!') return;
 
             const target = document.querySelector(href);
             if (!target) return;
@@ -38,12 +38,27 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    cargarSlidesDiferidos();
+
     // 3. Cargar datos del negocio y estado Abierto / Cerrado
     cargarDatosNegocio();
-
-    // 4. Mostrar popup de Año Nuevo (solo 31 dic 2026 y 1 ene 2027)
     configurarPopupFestivo();
 });
+
+function cargarSlidesDiferidos() {
+    const slidesDiferidos = document.querySelectorAll('.hero-slide[data-bg]');
+    if (!slidesDiferidos.length) return;
+
+    setTimeout(() => {
+        slidesDiferidos.forEach(slide => {
+            const url = slide.dataset.bg;
+            if (url) {
+                slide.style.backgroundImage = `url('${url}')`;
+                slide.removeAttribute('data-bg');
+            }
+        });
+    }, 2000);
+}
 
 function obtenerFechaLocalISO(fecha = new Date()) {
     const anio = fecha.getFullYear();
@@ -67,7 +82,6 @@ function configurarPopupFestivo() {
     btnCerrar?.addEventListener('click', cerrarModal);
     btnEntendido?.addEventListener('click', cerrarModal);
 
-    // Cerrar al tocar fuera del recuadro
     modal.addEventListener('click', (e) => {
         const rect = modal.getBoundingClientRect();
         const clicFuera = (
@@ -79,8 +93,6 @@ function configurarPopupFestivo() {
         if (clicFuera) cerrarModal();
     });
 
-    // Vigencia automática: se muestra hoy 31 dic 2026 y mañana 1 ene 2027.
-    // Desde el sábado 2 de enero deja de aparecer solo.
     const hoyISO = obtenerFechaLocalISO();
     const fechasActivas = ['2026-12-31', '2027-01-01'];
     const yaVistoEnSesion = sessionStorage.getItem('aviso_ano_nuevo_2027_visto') === 'true';
@@ -103,6 +115,11 @@ async function cargarDatosNegocio() {
     }
 }
 
+function convertirAMinutos(horaTexto) {
+    const [horas, minutos] = horaTexto.split(':').map(Number);
+    return horas * 60 + minutos;
+}
+
 function actualizarEstadoHorario(horarios, feriados = {}) {
     const badge = document.getElementById('estado-local');
     if (!badge || !horarios) return;
@@ -110,8 +127,6 @@ function actualizarEstadoHorario(horarios, feriados = {}) {
     const ahora = new Date();
     const hoyISO = obtenerFechaLocalISO(ahora);
     const diaHoy = ahora.getDay();
-
-    // Revisar si hoy es una fecha especial o feriado en negocio.json
     const reglaEspecial = feriados?.[hoyISO];
 
     if (reglaEspecial?.cerrado) {
@@ -129,13 +144,16 @@ function actualizarEstadoHorario(horarios, feriados = {}) {
     }
 
     const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
-    const [horaAbre, minAbre] = horarioHoy.abre.split(':').map(Number);
-    const [horaCierra, minCierra] = horarioHoy.cierra.split(':').map(Number);
+    const minutosApertura = convertirAMinutos(horarioHoy.abre);
+    const minutosCierre = convertirAMinutos(horarioHoy.cierra);
+    const minutosVariable = reglaEspecial?.horaCierreVariable
+        ? convertirAMinutos(reglaEspecial.horaCierreVariable)
+        : null;
 
-    const minutosApertura = horaAbre * 60 + minAbre;
-    const minutosCierre = horaCierra * 60 + minCierra;
-
-    if (minutosActuales >= minutosApertura && minutosActuales < minutosCierre) {
+    if (minutosVariable !== null && minutosActuales >= minutosVariable && minutosActuales < minutosCierre) {
+        badge.textContent = reglaEspecial.mensajeVariable || `Horario especial · Podemos cerrar desde las ${reglaEspecial.horaCierreVariable}`;
+        badge.className = 'badge-estado especial';
+    } else if (minutosActuales >= minutosApertura && minutosActuales < minutosCierre) {
         badge.textContent = reglaEspecial?.mensajeAbierto
             || `Abierto ahora · Cierra a las ${horarioHoy.cierra}`;
         badge.className = 'badge-estado abierto';
@@ -143,7 +161,6 @@ function actualizarEstadoHorario(horarios, feriados = {}) {
         badge.textContent = `Cerrado · Abre hoy a las ${horarioHoy.abre}`;
         badge.className = 'badge-estado cerrado';
     } else {
-        // Revisar si mañana también es feriado cerrado
         const manana = new Date(ahora);
         manana.setDate(ahora.getDate() + 1);
         const mananaISO = obtenerFechaLocalISO(manana);

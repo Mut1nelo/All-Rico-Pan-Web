@@ -9,6 +9,15 @@ window.addEventListener('DOMContentLoaded', () => {
     configurarBotonVerMas();
 });
 
+function escaparHTML(texto) {
+    return String(texto ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 async function cargarCatalogo() {
     const galeria = document.getElementById('gallery');
     if (!galeria) return;
@@ -42,8 +51,8 @@ function renderizarFiltros(productos) {
         <button 
             type="button" 
             class="btn-filtro ${index === 0 ? 'activo' : ''}" 
-            data-categoria="${cat}">
-            ${cat}
+            data-categoria="${escaparHTML(cat)}">
+            ${escaparHTML(cat)}
         </button>
     `).join('');
 
@@ -92,11 +101,11 @@ function renderizarProductos(lista) {
     }
 
     galeria.innerHTML = aMostrar.map(prod => `
-        <article class="product card ${prod.agotado ? 'agotado' : ''}" data-id="${prod.id}" tabindex="0" role="button" aria-label="Ver detalle de ${prod.nombre}">
+        <article class="product card ${prod.agotado ? 'agotado' : ''}" data-id="${escaparHTML(prod.id)}" tabindex="0" role="button" aria-label="Ver detalle de ${escaparHTML(prod.nombre)}">
             ${prod.agotado ? '<span class="badge-agotado">No disponible</span>' : (prod.nuevo ? '<span class="badge-nuevo">Nuevo</span>' : '')}
-            <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
-            <h3>${prod.nombre}</h3>
-            <p class="precio">${formatearPrecio(prod.precio)} <small>${prod.unidad || ''}</small></p>
+            <img src="${escaparHTML(prod.imagen)}" alt="${escaparHTML(prod.nombre)}" loading="lazy">
+            <h3>${escaparHTML(prod.nombre)}</h3>
+            <p class="precio">${formatearPrecio(prod.precio)} <small>${escaparHTML(prod.unidad || '')}</small></p>
             <span class="ver-detalle">Ver detalle +</span>
         </article>
     `).join('');

@@ -17,12 +17,14 @@
   "feriados": {
     "2026-12-31": {
       "abre": "10:00",
-      "cierra": "19:00",
-      "mensajeAbierto": "Abierto en horario especial · Cerramos más temprano"
+      "cierra": "21:00",
+      "horaCierreVariable": "19:00",
+      "mensajeAbierto": "Abierto · Hoy podemos cerrar desde las 19:00",
+      "mensajeVariable": "Horario especial · Podemos cerrar desde las 19:00"
     },
     "2027-01-01": {
       "cerrado": true,
-      "mensajeCerrado": "Cerrado hoy por feriado de Año Nuevo · Volvemos mañana a las 10:00"
+      "mensajeCerrado": "Cerrado hoy por feriado · Volvemos mañana a las 10:00"
     }
   }
 }

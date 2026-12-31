@@ -5,8 +5,8 @@
     --bg-crema: #faf6f0;
     --bg-blanco: #ffffff;
     --cafe-oscuro: #3b2314;
-    --dorado-pan: #b06820;
-    --dorado-hover: #945416;
+    --dorado-pan: #945416;
+    --dorado-hover: #7a4310;
     --texto-principal: #2b211b;
     --texto-suave: #66564c;
     --borde-suave: #e6dcd2;
@@ -254,6 +254,10 @@ header h1 {
     background-color: var(--rojo-cerrado);
 }
 
+.badge-estado.especial {
+    background-color: var(--dorado-pan);
+}
+
 /* Botones generales y del Hero */
 .hero-acciones {
     display: flex;
@@ -498,8 +502,12 @@ header h1 {
 }
 
 .btn-whatsapp {
-    background-color: #1f9d50;
+    background-color: #157a3c;
     color: #fff;
+}
+
+.btn-whatsapp:hover {
+    background-color: #116330;
 }
 
 .btn-instagram {
@@ -508,8 +516,12 @@ header h1 {
 }
 
 .btn-facebook {
-    background-color: #1877f2;
+    background-color: #166fe5;
     color: #fff;
+}
+
+.btn-facebook:hover {
+    background-color: #125bc0;
 }
 
 .mapa-contenedor iframe {
@@ -636,58 +648,6 @@ footer.site-footer {
     font-size: 15px;
 }
 
-/* =========================================
-   8. RESPONSIVE (CELULARES Y TABLETS)
-   ========================================= */
-@media (max-width: 768px) {
-    header h1 {
-        font-size: 62px;
-    }
-
-    .hero-subtitulo {
-        font-size: 17px;
-    }
-
-    #nav-toggle {
-        display: block;
-    }
-
-    #nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 74px;
-        right: 16px;
-        background: var(--bg-blanco);
-        border: 1px solid var(--borde-suave);
-        border-radius: 12px;
-        padding: 12px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        min-width: 210px;
-    }
-
-    #nav-links.active {
-        display: flex;
-    }
-
-    nav ul li a {
-        display: block;
-        padding: 10px 14px;
-    }
-
-    .contacto-grid {
-        grid-template-columns: 1fr;
-    }
-
-    #gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-}
-
-/* =========================================
-   9. POPUP DE AVISO FESTIVO (AÑO NUEVO)
-   ========================================= */
 .modal-aviso {
     border: 2px solid var(--dorado-pan);
     border-radius: 16px;
@@ -814,6 +774,55 @@ footer.site-footer {
 .aviso-btn {
     width: 100%;
     justify-content: center;
+}
+
+/* =========================================
+   8. RESPONSIVE (CELULARES Y TABLETS)
+   ========================================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 62px;
+    }
+
+    .hero-subtitulo {
+        font-size: 17px;
+    }
+
+    #nav-toggle {
+        display: block;
+    }
+
+    #nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 74px;
+        right: 16px;
+        background: var(--bg-blanco);
+        border: 1px solid var(--borde-suave);
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        min-width: 210px;
+    }
+
+    #nav-links.active {
+        display: flex;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 10px 14px;
+    }
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
 }
 
 @media (max-width: 480px) {

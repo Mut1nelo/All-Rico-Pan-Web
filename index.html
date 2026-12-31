@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="All Rico Pan - Panadería y pastelería familiar en San Ramón, Santiago">
-  <title>All Rico Pan | Panadería y Pastelería</title>
+  <meta name="description" content="All Rico Pan - Panadería y pastelería familiar en Av. Goycolea 1861, San Ramón, Santiago. Pan recién horneado todos los días, pastelería tradicional y café al paso.">
+  <title>All Rico Pan | Panadería y Pastelería en San Ramón</title>
+  <link rel="canonical" href="https://allricopan.cl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="All Rico Pan">
+  <meta property="og:title" content="All Rico Pan | Panadería y Pastelería Familiar">
+  <meta property="og:description" content="Pan recién horneado, pastelería tradicional y café al paso en Av. Goycolea 1861, San Ramón (a pasos del Metro San Ramón).">
+  <meta property="og:url" content="https://allricopan.cl/">
+  <meta property="og:image" content="https://allricopan.cl/assets/imgs/hero/hero-1.webp">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All Rico Pan | Panadería y Pastelería Familiar">
+  <meta name="twitter:description" content="Pan recién horneado, pastelería tradicional y café al paso en San Ramón, Santiago.">
+  <meta name="twitter:image" content="https://allricopan.cl/assets/imgs/hero/hero-1.webp">
+
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +28,47 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <!-- Favicon -->
   <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/favicon.ico">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "All Rico Pan",
+    "url": "https://allricopan.cl/",
+    "image": "https://allricopan.cl/assets/imgs/hero/hero-1.webp",
+    "logo": "https://allricopan.cl/assets/imgs/logo/logo-circular.webp",
+    "description": "Panadería y pastelería familiar en San Ramón, Santiago. Pan recién horneado todos los días, pastelería tradicional y café al paso.",
+    "telephone": "+56982401752",
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. Goycolea 1861",
+      "addressLocality": "San Ramón",
+      "addressRegion": "Región Metropolitana",
+      "addressCountry": "CL"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "10:00",
+        "closes": "21:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/all_rico_pan/",
+      "https://www.facebook.com/profile.php?id=61573796452563"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -39,8 +95,8 @@
   <header id="inicio">
     <div class="hero-carrusel" aria-hidden="true">
       <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-1.webp');"></div>
-      <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-2.webp');"></div>
-      <div class="hero-slide" style="background-image: url('assets/imgs/hero/hero-3.webp');"></div>
+      <div class="hero-slide" data-bg="assets/imgs/hero/hero-2.webp"></div>
+      <div class="hero-slide" data-bg="assets/imgs/hero/hero-3.webp"></div>
     </div>
     <div class="hero-overlay"></div>
 
@@ -80,7 +136,7 @@
             Ver más productos
           </button>
         </div>
-        <p class="catalogo-nota" style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.85;">
+        <p class="catalogo-nota">
           Seguimos actualizando nuestro catálogo web: muy pronto sumaremos más variedades de pastelería, tortas y productos disponibles en nuestro local.
         </p>
       </div>
@@ -94,8 +150,8 @@
           <div class="card us-card-text">
             <h3>Pan recién horneado, hecho en familia</h3>
             <p>
-              Somos una panadería y pastelería familiar ubicada en <strong>Av. Goycolea 1861</strong>, 
-              a pasos del Metro San Ramón. Elaboramos pan recién horneado todos los días junto con 
+              Somos una panadería y pastelería familiar ubicada en <strong>Av. Goycolea 1861</strong>,
+              a pasos del Metro San Ramón. Elaboramos pan recién horneado todos los días junto con
               pastelería tradicional, empanadas y café al paso para acompañar la mañana o la once de nuestros vecinos.
             </p>
           </div>
@@ -112,13 +168,13 @@
           <div class="card contacto-info">
             <h3>¿Necesitas hacer un encargo?</h3>
             <p>
-              Recibimos pedidos anticipados para celebraciones, reuniones o compras por cantidad 
+              Recibimos pedidos anticipados para celebraciones, reuniones o compras por cantidad
               (pan amasado, empanadas de horno o fritas, masas para empanadas, tortas y bandejas de pastelería).
             </p>
 
             <ul class="lista-datos">
               <li><strong>Dirección:</strong> Av. Goycolea 1861, San Ramón, Santiago</li>
-              <li><strong>Horario:</strong> Lunes a Domingo de 10:00 a 21:00 hrs</li>
+              <li><strong>Horario habitual:</strong> Lunes a Domingo de 10:00 a 21:00 hrs</li>
               <li><strong>Referencia:</strong> A pasos de estación Metro San Ramón (Línea 4A)</li>
             </ul>
 
@@ -150,7 +206,7 @@
 
   <footer class="site-footer">
     <div class="contenedor footer-contenido">
-      <p>&copy; 2026 <strong>All Rico Pan</strong> · Av. Goycolea 1861, San Ramón, Santiago.</p>
+      <p>&copy; 2026–2027 <strong>All Rico Pan</strong> · Av. Goycolea 1861, San Ramón, Santiago.</p>
       <p class="footer-creditos">
         Sitio web diseñado y desarrollado por
         <a href="https://github.com/mut1nelo" target="_blank" rel="noopener">Javier Faúndez Guzmán</a>
@@ -171,12 +227,11 @@
     </div>
   </dialog>
 
-  <!-- Popup de Aviso de Año Nuevo -->
   <dialog id="aviso-festivo-modal" class="modal-aviso" aria-labelledby="aviso-titulo">
     <div class="aviso-contenido">
       <button id="aviso-cerrar" type="button" aria-label="Cerrar aviso">&times;</button>
 
-      <img src="assets/imgs/logo/logo-circular.webp" alt="Logo All Rico Pan" class="aviso-logo" width="84" height="84">
+      <img src="assets/imgs/logo/logo-circular.webp" alt="Logo All Rico Pan" class="aviso-logo" width="88" height="88">
 
       <span class="aviso-etiqueta">Desde 2020 junto a ustedes</span>
       <h2 id="aviso-titulo">¡Muy Feliz Año Nuevo 2027!</h2>
@@ -190,11 +245,11 @@
         <ul>
           <li>
             <strong>Jueves 31 de diciembre:</strong>
-            <span>Abierto en horario especial (cerramos más temprano)</span>
+            <span>Atención durante el día (hoy podemos cerrar desde las 19:00 hrs)</span>
           </li>
           <li class="destacado-cerrado">
             <strong>Viernes 1 de enero:</strong>
-            <span>Cerrado por feriado</span>
+            <span>Cerrado todo el día por feriado de Año Nuevo</span>
           </li>
           <li>
             <strong>Sábado 2 de enero:</strong>
